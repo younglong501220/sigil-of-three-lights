@@ -1,5 +1,5 @@
 /**
- * Zelda A Link to the Past Game Engine & Physics
+ * Sigil of Three Lights game engine & physics
  * Includes Bombs, Destructible Walls, Secret Rooms, and Scoring System
  */
 
@@ -44,7 +44,7 @@ export class GameEngine {
   public explosions: BombExplosion[] = [];
   public floatingTexts: FloatingText[] = [];
   public gameState: GameState = 'PLAY';
-  public messageText: string = '探索地城，擊敗暗黑騎士，尋找三角神力！';
+  public messageText: string = '探索地城，擊敗暗黑騎士，尋找三曜聖印！';
   public messageTimer: number = 200;
   public frameTime: number = 0;
   public stats: GameStats;
@@ -52,7 +52,7 @@ export class GameEngine {
   constructor() {
     this.rooms = getInitialDungeon();
     this.player = this.createDefaultPlayer();
-    const storedHighScore = parseInt(localStorage.getItem('zelda_alttp_highscore') || '0', 10);
+    const storedHighScore = parseInt(localStorage.getItem('sigil3_highscore') || '0', 10);
     this.stats = {
       score: 0,
       highScore: isNaN(storedHighScore) ? 0 : storedHighScore,
@@ -80,7 +80,7 @@ export class GameEngine {
     this.messageText = '進入地城！按 [B] 放置炸彈，炸毀有裂縫的石牆尋找密室！';
     this.messageTimer = 200;
     this.frameTime = 0;
-    const storedHighScore = parseInt(localStorage.getItem('zelda_alttp_highscore') || '0', 10);
+    const storedHighScore = parseInt(localStorage.getItem('sigil3_highscore') || '0', 10);
     this.stats = {
       score: 0,
       highScore: isNaN(storedHighScore) ? 0 : storedHighScore,
@@ -110,7 +110,7 @@ export class GameEngine {
       maxBombs: 10,
       score: 0,
       secretRoomsFound: 0,
-      hasTriforce: false,
+      hasSigil: false,
       hasGlove: true,
       isAttacking: false,
       attackTimer: 0,
@@ -136,7 +136,7 @@ export class GameEngine {
 
     if (this.player.score > this.stats.highScore) {
       this.stats.highScore = this.player.score;
-      localStorage.setItem('zelda_alttp_highscore', this.stats.highScore.toString());
+      localStorage.setItem('sigil3_highscore', this.stats.highScore.toString());
     }
 
     const displayText = label ? `+${points} ${label}` : `+${points}`;
@@ -302,22 +302,22 @@ export class GameEngine {
                 this.showMessage('獲得【地城小鑰匙】！可以用來打開鎖住的厚重大門！', 180);
                 this.createSparkleRing(c.x * TILE + 20, c.y * TILE + 20, '#fbbf24', 16);
               } else if (c.item === 'heart_container') {
-                // Heart Container upgrade: +2 HP max, heals to full!
+                // Life Heart upgrade: +2 HP max, heals to full!
                 this.player.maxHp += 2;
                 this.player.hp = this.player.maxHp;
                 audioEngine.itemGet();
-                this.addScore(600, chestCenter.x, chestCenter.y, '心之容器!');
-                this.showMessage('獲得【完整心之容器】！生命上限提升，體力全滿！', 200);
+                this.addScore(600, chestCenter.x, chestCenter.y, '生命之心!');
+                this.showMessage('獲得【完整生命之心】！生命上限提升，體力全滿！', 200);
                 this.createSparkleRing(c.x * TILE + 20, c.y * TILE + 20, '#ef4444', 24);
               } else if (c.item === 'rupees_50') {
                 this.player.rupees += 50;
                 this.stats.rupeesCollected += 50;
                 audioEngine.secret();
-                this.addScore(500, chestCenter.x, chestCenter.y, '盧比寶藏!');
-                this.showMessage('獲得秘室寶藏【50 顆盧比】！', 180);
+                this.addScore(500, chestCenter.x, chestCenter.y, '日輪幣寶藏!');
+                this.showMessage('獲得秘室寶藏【50 枚日輪幣】！', 180);
                 this.createSparkleRing(c.x * TILE + 20, c.y * TILE + 20, '#10b981', 20);
-              } else if (c.item === 'triforce') {
-                this.player.hasTriforce = true;
+              } else if (c.item === 'sigil') {
+                this.player.hasSigil = true;
                 this.gameState = 'VICTORY';
                 this.stats.finishTime = Date.now();
 
@@ -333,7 +333,7 @@ export class GameEngine {
                 this.stats.score = totalFinalScore;
                 if (totalFinalScore > this.stats.highScore) {
                   this.stats.highScore = totalFinalScore;
-                  localStorage.setItem('zelda_alttp_highscore', totalFinalScore.toString());
+                  localStorage.setItem('sigil3_highscore', totalFinalScore.toString());
                 }
 
                 // Rank
@@ -342,7 +342,7 @@ export class GameEngine {
                 else if (totalFinalScore >= 2000) this.stats.rank = 'B';
                 else this.stats.rank = 'C';
 
-                audioEngine.triforceFanfare();
+                audioEngine.sigilFanfare();
                 this.createSparkleRing(c.x * TILE + 20, c.y * TILE + 20, '#facc15', 30);
               }
             }

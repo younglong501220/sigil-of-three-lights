@@ -1,5 +1,5 @@
 /**
- * SNES-style Pixel Art Canvas Renderer for Zelda: A Link to the Past tribute
+ * Pixel art canvas renderer for Sigil of Three Lights (original)
  */
 
 import {
@@ -78,7 +78,7 @@ export function renderGame(
     drawPot(ctx, p.x, p.y);
   });
 
-  // 12. Draw Player (Link)
+  // 12. Draw Player (Aro)
   drawPlayer(ctx, player, frameTime);
 
   // 13. Draw bomb explosions
@@ -442,29 +442,21 @@ function drawDropItem(ctx: CanvasRenderingContext2D, item: DropItem, frameTime: 
     ctx.fillStyle = '#f59e0b';
     ctx.fillRect(x + 8, y, 2, 2);
   } else {
-    let gemColor = '#10b981'; // green (1)
-    if (item.type === 'rupee_blue') gemColor = '#3b82f6'; // blue (5)
-    if (item.type === 'rupee_red') gemColor = '#ef4444'; // red (20)
-
-    ctx.fillStyle = gemColor;
+    // Sun coins (original): round coins with a square hole, color = value
+    let coinColor = '#d97706'; // bronze (1)
+    if (item.type === 'rupee_blue') coinColor = '#94a3b8'; // silver (5)
+    if (item.type === 'rupee_red') coinColor = '#facc15'; // gold (20)
+    ctx.fillStyle = coinColor;
     ctx.beginPath();
-    ctx.moveTo(x + 8, y + 2);
-    ctx.lineTo(x + 14, y + 7);
-    ctx.lineTo(x + 14, y + 13);
-    ctx.lineTo(x + 8, y + 18);
-    ctx.lineTo(x + 2, y + 13);
-    ctx.lineTo(x + 2, y + 7);
-    ctx.closePath();
+    ctx.arc(x + 8, y + 10, 6.5, 0, Math.PI * 2);
     ctx.fill();
-
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
-    ctx.beginPath();
-    ctx.moveTo(x + 8, y + 4);
-    ctx.lineTo(x + 12, y + 8);
-    ctx.lineTo(x + 8, y + 14);
-    ctx.lineTo(x + 4, y + 8);
-    ctx.closePath();
-    ctx.fill();
+    ctx.strokeStyle = 'rgba(0, 0, 0, 0.35)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.fillStyle = '#1c1917';
+    ctx.fillRect(x + 6.5, y + 8.5, 3, 3);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+    ctx.fillRect(x + 4, y + 6, 2, 2);
   }
 }
 
@@ -540,85 +532,79 @@ function drawPlayer(ctx: CanvasRenderingContext2D, p: Player, frameTime: number)
     drawPot(ctx, x + 2, y - 18 + walkBob);
   }
 
-  ctx.fillStyle = '#15803d';
-  ctx.fillRect(x + 4, y + 8 + walkBob, 16, 12);
+  // Aro the wandering ranger (original design): teal hooded cloak, copper hair, round buckler
+  const by = y + walkBob;
 
-  ctx.fillStyle = '#78350f';
-  ctx.fillRect(x + 4, y + 14 + walkBob, 16, 3);
-  ctx.fillStyle = '#f59e0b';
-  ctx.fillRect(x + 11, y + 14 + walkBob, 3, 3);
-
-  ctx.fillStyle = '#f1f5f9';
-  ctx.fillRect(x + 6, y + 20 + walkBob, 4, 3);
-  ctx.fillRect(x + 14, y + 20 + walkBob, 4, 3);
-
-  ctx.fillStyle = '#92400e';
-  if (dir === DIR.LEFT) {
-    ctx.fillRect(x + 4, y + 22 + walkBob, 6, 3);
-    ctx.fillRect(x + 12, y + 22 - walkBob, 5, 3);
-  } else if (dir === DIR.RIGHT) {
-    ctx.fillRect(x + 6, y + 22 + walkBob, 5, 3);
-    ctx.fillRect(x + 14, y + 22 - walkBob, 6, 3);
+  // Boots
+  ctx.fillStyle = '#44403c';
+  if (dir === DIR.LEFT || dir === DIR.RIGHT) {
+    ctx.fillRect(x + 6, y + 21 + walkBob, 5, 3);
+    ctx.fillRect(x + 13, y + 21 - walkBob, 5, 3);
   } else {
-    ctx.fillRect(x + 5, y + 22 + walkBob, 5, 3);
-    ctx.fillRect(x + 14, y + 22 - walkBob, 5, 3);
+    ctx.fillRect(x + 6, y + 21 + walkBob, 4, 3);
+    ctx.fillRect(x + 14, y + 21 - walkBob, 4, 3);
   }
 
-  ctx.fillStyle = '#ca8a04';
-  ctx.fillRect(x + 4, y + 2 + walkBob, 16, 7);
+  // Cloak (trapezoid)
+  ctx.fillStyle = '#0f766e';
+  ctx.beginPath();
+  ctx.moveTo(x + 7, by + 7);
+  ctx.lineTo(x + 17, by + 7);
+  ctx.lineTo(x + 20, by + 21);
+  ctx.lineTo(x + 4, by + 21);
+  ctx.closePath();
+  ctx.fill();
+  // Shirt + sash
+  ctx.fillStyle = '#fef3c7';
+  if (dir === DIR.DOWN) ctx.fillRect(x + 9, by + 8, 6, 10);
+  ctx.fillStyle = '#b45309';
+  ctx.fillRect(x + 6, by + 15, 12, 2);
 
-  ctx.fillStyle = '#fcd34d';
-  ctx.fillRect(x + 6, y + 3 + walkBob, 12, 3);
-
-  ctx.fillStyle = '#fed7aa';
+  // Head
+  ctx.fillStyle = '#fcd9b8';
+  ctx.fillRect(x + 7, by, 10, 8);
+  // Hood (rounded, lowered on the shoulders) + copper hair
+  ctx.fillStyle = '#115e59';
+  ctx.fillRect(x + 5, by + 6, 14, 3);
+  ctx.fillStyle = '#c2410c';
   if (dir === DIR.UP) {
-    ctx.fillStyle = '#ca8a04';
-    ctx.fillRect(x + 5, y + 3 + walkBob, 14, 6);
+    ctx.fillRect(x + 7, by - 2, 10, 9);
   } else if (dir === DIR.DOWN) {
-    ctx.fillRect(x + 6, y + 5 + walkBob, 12, 5);
-    ctx.fillStyle = '#1e293b';
-    ctx.fillRect(x + 8, y + 6 + walkBob, 2, 2);
-    ctx.fillRect(x + 14, y + 6 + walkBob, 2, 2);
+    ctx.fillRect(x + 7, by - 2, 10, 4);
+    ctx.fillRect(x + 6, by, 2, 4);
+    ctx.fillRect(x + 16, by, 2, 4);
+    ctx.fillStyle = '#1c1917';
+    ctx.fillRect(x + 9, by + 3, 2, 2);
+    ctx.fillRect(x + 13, by + 3, 2, 2);
   } else if (dir === DIR.LEFT) {
-    ctx.fillRect(x + 4, y + 5 + walkBob, 10, 5);
-    ctx.fillStyle = '#1e293b';
-    ctx.fillRect(x + 5, y + 6 + walkBob, 2, 2);
+    ctx.fillRect(x + 8, by - 2, 10, 4);
+    ctx.fillRect(x + 14, by, 4, 5);
+    ctx.fillStyle = '#1c1917';
+    ctx.fillRect(x + 8, by + 3, 2, 2);
   } else if (dir === DIR.RIGHT) {
-    ctx.fillRect(x + 10, y + 5 + walkBob, 10, 5);
-    ctx.fillStyle = '#1e293b';
-    ctx.fillRect(x + 17, y + 6 + walkBob, 2, 2);
+    ctx.fillRect(x + 6, by - 2, 10, 4);
+    ctx.fillRect(x + 6, by, 4, 5);
+    ctx.fillStyle = '#1c1917';
+    ctx.fillRect(x + 14, by + 3, 2, 2);
   }
+  // Headband
+  ctx.fillStyle = '#facc15';
+  ctx.fillRect(x + 7, by + 1, 10, 1);
 
-  ctx.fillStyle = '#16a34a';
-  if (dir === DIR.UP) {
-    ctx.fillRect(x + 6, y - 3 + walkBob, 12, 6);
-    ctx.fillRect(x + 8, y - 6 + walkBob, 8, 4);
-  } else if (dir === DIR.DOWN) {
-    ctx.fillRect(x + 6, y - 1 + walkBob, 12, 5);
-    ctx.fillRect(x + 9, y - 4 + walkBob, 6, 3);
-  } else if (dir === DIR.LEFT) {
-    ctx.fillRect(x + 6, y - 1 + walkBob, 12, 5);
-    ctx.fillRect(x + 13, y + 1 + walkBob, 6, 3);
-  } else if (dir === DIR.RIGHT) {
-    ctx.fillRect(x + 6, y - 1 + walkBob, 12, 5);
-    ctx.fillRect(x + 5, y + 1 + walkBob, 6, 3);
-  }
-
+  // Round wooden buckler
   if (!p.heldPot) {
-    ctx.fillStyle = '#2563eb';
-    if (dir === DIR.RIGHT) {
-      ctx.fillRect(x + 3, y + 8 + walkBob, 5, 12);
-      ctx.fillStyle = '#dc2626'; ctx.fillRect(x + 4, y + 12 + walkBob, 3, 4);
-    } else if (dir === DIR.LEFT) {
-      ctx.fillRect(x + 16, y + 8 + walkBob, 5, 12);
-      ctx.fillStyle = '#dc2626'; ctx.fillRect(x + 17, y + 12 + walkBob, 3, 4);
-    } else if (dir === DIR.DOWN) {
-      ctx.fillRect(x + 1, y + 9 + walkBob, 5, 11);
-      ctx.fillStyle = '#dc2626'; ctx.fillRect(x + 2, y + 12 + walkBob, 3, 4);
-    } else if (dir === DIR.UP) {
-      ctx.fillRect(x + 8, y + 9 + walkBob, 8, 10);
-      ctx.fillStyle = '#dc2626'; ctx.fillRect(x + 10, y + 12 + walkBob, 4, 3);
-    }
+    let sx = x + 4, sy = by + 13;
+    if (dir === DIR.LEFT) { sx = x + 18; }
+    else if (dir === DIR.DOWN) { sx = x + 4; sy = by + 14; }
+    else if (dir === DIR.UP) { sx = x + 12; sy = by + 13; }
+    ctx.fillStyle = '#92400e';
+    ctx.beginPath();
+    ctx.arc(sx, sy, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#d6d3d1';
+    ctx.beginPath();
+    ctx.arc(sx, sy, 1.8, 0, Math.PI * 2);
+    ctx.fill();
   }
 
   if (p.isAttacking && !p.heldPot) {

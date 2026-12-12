@@ -13,7 +13,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({ onRestart }) => {
           GAME OVER
         </h2>
         <p className="text-sm text-zinc-300 font-sans mb-6">
-          林克在探索地城的途中力竭倒下了... 但海拉魯的希望仍在！
+          艾羅在探索地城的途中力竭倒下了... 但翠嶺王國的希望仍在！
         </p>
 
         <button

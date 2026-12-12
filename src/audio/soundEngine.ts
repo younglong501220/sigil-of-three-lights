@@ -1,5 +1,5 @@
 /**
- * 16-bit Synthesizer Sound Engine for Zelda: A Link to the Past Tribute
+ * 16-bit synthesizer sound engine for Sigil of Three Lights (original sounds)
  * Built entirely with Web Audio API (zero external audio file dependencies)
  */
 
@@ -202,11 +202,11 @@ class SoundEngine {
     this.playTone(95, 'sawtooth', 0.06, 0, 0.12);
   }
 
-  // The iconic 8-note Zelda puzzle solved chime
+  // Puzzle solved chime (original rising sparkle)
   public secret(): void {
     this.init();
     if (!this.ctx || this.isMuted) return;
-    const notes = [659.25, 622.25, 523.25, 440.0, 415.3, 329.63, 415.3, 523.25];
+    const notes = [392.0, 493.88, 587.33, 783.99, 698.46, 880.0, 987.77, 1174.66];
     notes.forEach((freq, idx) => {
       this.playTone(freq, 'square', 0.13, idx * 0.09, 0.22);
     });
@@ -324,19 +324,19 @@ class SoundEngine {
     }
   }
 
-  // Triforce Victory Fanfare
-  public triforceFanfare(): void {
+  // Sigil victory fanfare (original)
+  public sigilFanfare(): void {
     this.init();
     if (!this.ctx || this.isMuted) return;
     const fanfare = [
-      { f: 440, d: 0.16 },
-      { f: 440, d: 0.16 },
-      { f: 440, d: 0.16 },
-      { f: 440, d: 0.48 },
-      { f: 349.23, d: 0.48 },
-      { f: 392.00, d: 0.48 },
-      { f: 440.00, d: 0.48 },
-      { f: 523.25, d: 0.9 }
+      { f: 293.66, d: 0.2 },
+      { f: 369.99, d: 0.2 },
+      { f: 440.00, d: 0.2 },
+      { f: 587.33, d: 0.4 },
+      { f: 554.37, d: 0.2 },
+      { f: 493.88, d: 0.2 },
+      { f: 554.37, d: 0.3 },
+      { f: 587.33, d: 0.9 }
     ];
 
     let time = 0;

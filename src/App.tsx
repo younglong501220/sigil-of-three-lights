@@ -20,7 +20,7 @@ export default function App() {
             href="/"
             className="font-pixel text-xs sm:text-sm tracking-wide text-amber-400 hover:text-amber-300 transition-colors whitespace-nowrap"
           >
-            THE LEGEND OF ZELDA · ALTTP
+            SIGIL OF THREE LIGHTS
           </a>
 
           {/* Zone 2: 4-6 text navigation links */}
@@ -57,16 +57,16 @@ export default function App() {
         {/* Title & Context */}
         <div className="text-center mb-5 max-w-2xl">
           <div className="flex items-center justify-center gap-2 text-xs text-amber-500 font-pixel mb-2">
-            <span>A LINK TO THE PAST</span>
+            <span>DUNGEON OF THE THREE LIGHTS</span>
             <span aria-hidden="true">·</span>
-            <span>1991 經典復刻加強版</span>
+            <span>原創 16-bit 地城冒險</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
-            眾神的三角神力：地城迷宮
+            三曜聖印：地城迷宮
           </h1>
           <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed text-balance">
-            新增炸彈破牆解謎與大妖精秘室，結合全方位冒險計分與評級系統（Rank S ~ C）。
-            推移巨石解鎖機關、投擲陶壺擊破敵人，奪取聖堂黃金三角神力！
+            新增炸彈破牆解謎與螢火秘泉，結合全方位冒險計分與評級系統（Rank S ~ C）。
+            推移巨石解鎖機關、投擲陶壺擊破敵人，奪取聖堂的三曜聖印！
           </p>
         </div>
 
@@ -144,11 +144,11 @@ export default function App() {
             <div className="p-4 bg-zinc-900/50 border border-zinc-800 rounded-lg">
               <div className="flex items-center gap-2 mb-2 font-pixel text-xs text-cyan-400">
                 <span>🧚</span>
-                <h3>大妖精泉源與古代皇家秘寶庫</h3>
+                <h3>螢火泉源與古代皇家秘寶庫</h3>
               </div>
               <p className="text-xs text-zinc-300 leading-relaxed">
-                炸毀重石室北牆即可進入「大妖精神秘泉源」，漫步在水晶碧泉邊獲取紅盧比與妖精回復；
-                炸毀守衛牢房北牆可發現「古代皇家秘寶庫」，開啟黃金寶箱取得永久提升生命上限的<span className="text-red-400 font-bold">【心之容器】</span>！
+                炸毀重石室北牆即可進入「螢火神秘泉源」，漫步在水晶碧泉邊獲取金日輪幣與螢火回復；
+                炸毀守衛牢房北牆可發現「古代皇家秘寶庫」，開啟黃金寶箱取得永久提升生命上限的<span className="text-red-400 font-bold">【生命之心】</span>！
               </p>
             </div>
           </div>
@@ -169,14 +169,14 @@ export default function App() {
             <div className="p-3.5 bg-zinc-900/40 border border-zinc-800 rounded">
               <div className="text-emerald-400 font-pixel text-[11px] mb-1">戰鬥與收集得分</div>
               <p className="text-zinc-400">
-                擊敗巡邏衛兵 +100 分、紫翼蝙蝠 +50 分、首領黑鐵騎士 +1000 分；綠/藍/紅盧比分別獲得 +10 / +50 / +200 分。
+                擊敗巡邏衛兵 +100 分、紫翼蝙蝠 +50 分、首領黑鐵騎士 +1000 分；綠/藍/金日輪幣分別獲得 +10 / +50 / +200 分。
               </p>
             </div>
 
             <div className="p-3.5 bg-zinc-900/40 border border-zinc-800 rounded">
               <div className="text-amber-400 font-pixel text-[11px] mb-1">解謎與探索獎勵</div>
               <p className="text-zinc-400">
-                炸毀裂牆發現密室 +500 分/間、解開地面重壓機關 +200 分、開啟小鑰匙寶箱 +250 分、心之容器寶箱 +600 分。
+                炸毀裂牆發現密室 +500 分/間、解開地面重壓機關 +200 分、開啟小鑰匙寶箱 +250 分、生命之心寶箱 +600 分。
               </p>
             </div>
 
@@ -218,28 +218,28 @@ export default function App() {
             <div className="p-3 bg-zinc-900/40 border border-zinc-800 rounded">
               <div className="text-sky-400 font-pixel text-[11px] mb-1">03. 機關石室 (西室)</div>
               <p className="text-xs text-zinc-400">
-                推重石壓下開關解開北門鎖；北牆帶有裂縫通往妖精泉。
+                推重石壓下開關解開北門鎖；北牆帶有裂縫通往螢火泉。
               </p>
             </div>
 
             <div className="p-3 bg-zinc-900/40 border border-zinc-800 rounded">
-              <div className="text-cyan-400 font-pixel text-[11px] mb-1">04. 妖精秘泉 (西密室)</div>
+              <div className="text-cyan-400 font-pixel text-[11px] mb-1">04. 螢火秘泉 (西密室)</div>
               <p className="text-xs text-zinc-400">
-                隱藏泉源，擁有清澈碧泉、紅盧比寶庫與生命完全回復。
+                隱藏泉源，擁有清澈碧泉、金日輪幣寶庫與生命完全回復。
               </p>
             </div>
 
             <div className="p-3 bg-zinc-900/40 border border-zinc-800 rounded">
               <div className="text-purple-400 font-pixel text-[11px] mb-1">05. 皇家秘庫 (東密室)</div>
               <p className="text-xs text-zinc-400">
-                古代寶庫，藏有永久擴增生命心之容器的金色大寶箱。
+                古代寶庫，藏有永久擴增生命生命之心的金色大寶箱。
               </p>
             </div>
 
             <div className="p-3 bg-zinc-900/40 border border-zinc-800 rounded">
               <div className="text-rose-400 font-pixel text-[11px] mb-1">06. 神力聖堂 (北室)</div>
               <p className="text-xs text-zinc-400">
-                紅地毯終點，擊敗黑鐵騎士首領開啟中央寶箱取得 Triforce 獲勝！
+                紅地毯終點，擊敗黑鐵騎士首領開啟中央寶箱取得三曜聖印獲勝！
               </p>
             </div>
           </div>
@@ -250,9 +250,9 @@ export default function App() {
       <footer className="w-full border-t border-zinc-800/80 bg-zinc-950 py-6 text-center text-xs text-zinc-500">
         <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="font-pixel text-amber-500 text-[10px]">ZELDA ALTTP WEB TRIBUTE</span>
+            <span className="font-pixel text-amber-500 text-[10px]">ORIGINAL WEB DUNGEON</span>
             <span aria-hidden="true">·</span>
-            <span>Inspired by Nintendo SNES (1991)</span>
+            <span>Original 16-bit style dungeon adventure</span>
           </div>
           <p className="text-[11px]">
             HTML5 Canvas & Web Audio API Pure Code Implementation

@@ -13,7 +13,7 @@ export const HelpGuideModal: React.FC<HelpGuideModalProps> = ({ onClose }) => {
           <div className="flex items-center gap-2">
             <span className="text-xl">🗡️</span>
             <h3 className="font-pixel text-amber-400 text-sm">
-              眾神的三角神力：地城探險與計分指南
+              三曜聖印：地城探險與計分指南
             </h3>
           </div>
           <button
@@ -72,12 +72,12 @@ export const HelpGuideModal: React.FC<HelpGuideModalProps> = ({ onClose }) => {
               </p>
               <ul className="list-disc list-inside space-y-1 text-zinc-300">
                 <li>
-                  <strong className="text-cyan-300">大妖精神秘泉源 (西密室)：</strong>
-                  位於機關重石室北牆。擁有清澈碧泉、回復生命的心之妖精、多個紅盧比陶壺與補給品。
+                  <strong className="text-cyan-300">螢火神秘泉源 (西密室)：</strong>
+                  位於機關重石室北牆。擁有清澈碧泉、回復生命的治癒螢火、多個金日輪幣陶壺與補給品。
                 </li>
                 <li>
                   <strong className="text-purple-300">古代皇家秘寶庫 (東密室)：</strong>
-                  位於守衛牢房北牆。藏有珍貴的黃金寶箱，內含<strong className="text-red-400">【心之容器】</strong>，可將林克的生命上限永久提升至 4 顆心並完全治癒傷勢！
+                  位於守衛牢房北牆。藏有珍貴的黃金寶箱，內含<strong className="text-red-400">【生命之心】</strong>，可將艾羅的生命上限永久提升至 4 顆心並完全治癒傷勢！
                 </li>
               </ul>
             </div>
@@ -93,10 +93,10 @@ export const HelpGuideModal: React.FC<HelpGuideModalProps> = ({ onClose }) => {
               <div className="grid grid-cols-2 gap-2 text-zinc-400 text-[11px] font-mono">
                 <div>• 擊敗一般魔物 / 蝙蝠：+100 / +50 分</div>
                 <div>• 擊敗黑鐵騎士首領：+1000 分</div>
-                <div>• 拾取綠/藍/紅盧比：+10 / +50 / +200 分</div>
+                <div>• 拾取綠/藍/金日輪幣：+10 / +50 / +200 分</div>
                 <div>• 炸毀裂縫石牆發現密室：+500 分/間</div>
                 <div>• 解開地面重壓開關：+200 分</div>
-                <div>• 開啟心之容器 / 密室寶箱：+600 / +500 分</div>
+                <div>• 開啟生命之心 / 密室寶箱：+600 / +500 分</div>
                 <div>• 通關時間加成：最高 +3000 分 (隨秒數遞減)</div>
                 <div>• 無傷通關獎勵 (Pristine Run)：+1000 分</div>
               </div>

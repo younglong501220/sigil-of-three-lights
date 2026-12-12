@@ -1,5 +1,5 @@
 /**
- * Zelda A Link to the Past tribute game types
+ * Sigil of Three Lights game types
  */
 
 export type Direction = 0 | 1 | 2 | 3; // 0: UP, 1: RIGHT, 2: DOWN, 3: LEFT
@@ -58,7 +58,7 @@ export interface Player {
   maxBombs: number;
   score: number;
   secretRoomsFound: number;
-  hasTriforce: boolean;
+  hasSigil: boolean;
   hasGlove: boolean;
   isAttacking: boolean;
   attackTimer: number;
@@ -129,7 +129,7 @@ export interface Chest {
   x: number;
   y: number;
   opened: boolean;
-  item: 'key' | 'triforce' | 'heart_container' | 'rupees_50' | 'bombs_pack';
+  item: 'key' | 'sigil' | 'heart_container' | 'rupees_50' | 'bombs_pack';
 }
 
 export interface DropItem {

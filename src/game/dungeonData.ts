@@ -219,8 +219,8 @@ export function getInitialDungeon(): Record<string, RoomData> {
 
     '0,-1': {
       id: '0,-1',
-      name: '三角神力聖堂',
-      subtitle: 'Triforce Sanctum',
+      name: '三曜聖堂',
+      subtitle: 'Sanctum of Three Lights',
       floorStyle: 'sanctum',
       map: [
         [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -243,7 +243,7 @@ export function getInitialDungeon(): Record<string, RoomData> {
       blocks: [],
       switches: [],
       chests: [
-        { id: 'chest_triforce', x: 7.5, y: 2, opened: false, item: 'triforce' },
+        { id: 'chest_sigil', x: 7.5, y: 2, opened: false, item: 'sigil' },
       ],
       enemies: [
         {
@@ -275,7 +275,7 @@ export function getInitialDungeon(): Record<string, RoomData> {
     // Secret Room 1: Fairy Spring & Secret Alcove (accessible from -1,0 North cracked wall)
     '-1,-1': {
       id: '-1,-1',
-      name: '大妖精神秘泉源',
+      name: '螢火神秘泉源',
       subtitle: 'Great Fairy Secret Fountain',
       floorStyle: 'fairy_spring',
       map: [
@@ -339,7 +339,7 @@ export function getInitialDungeon(): Record<string, RoomData> {
       blocks: [],
       switches: [],
       chests: [
-        // Heart Container: upgrades Link's max hearts and restores full health!
+        // Life Heart: upgrades max hearts and restores full health!
         { id: 'chest_heart_cont', x: 7.5, y: 5.5, opened: false, item: 'heart_container' },
       ],
       enemies: [

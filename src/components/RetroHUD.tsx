@@ -31,7 +31,7 @@ export const RetroHUD: React.FC<RetroHUDProps> = ({ player, room, curRoomKey, hi
                     key={idx}
                     className="relative w-4 h-4 flex items-center justify-center animate-pulse"
                     style={{ animationDuration: player.hp <= 2 ? '0.5s' : '2s' }}
-                    title="生命心之容器 (全滿)"
+                    title="生命生命之心 (全滿)"
                   >
                     <svg viewBox="0 0 24 24" className="w-full h-full fill-red-600 drop-shadow-[0_0_4px_rgba(220,38,38,0.8)]">
                       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
@@ -41,7 +41,7 @@ export const RetroHUD: React.FC<RetroHUDProps> = ({ player, room, curRoomKey, hi
                 );
               } else if (heartValue === 1) {
                 return (
-                  <div key={idx} className="relative w-4 h-4" title="生命心之容器 (半心)">
+                  <div key={idx} className="relative w-4 h-4" title="生命生命之心 (半心)">
                     <svg viewBox="0 0 24 24" className="w-full h-full fill-zinc-800">
                       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                     </svg>
@@ -54,7 +54,7 @@ export const RetroHUD: React.FC<RetroHUDProps> = ({ player, room, curRoomKey, hi
                 );
               } else {
                 return (
-                  <div key={idx} className="w-4 h-4" title="空心之容器">
+                  <div key={idx} className="w-4 h-4" title="空生命之心">
                     <svg viewBox="0 0 24 24" className="w-full h-full fill-zinc-800 stroke-zinc-600 stroke-[1.5]">
                       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                     </svg>
@@ -83,11 +83,11 @@ export const RetroHUD: React.FC<RetroHUDProps> = ({ player, room, curRoomKey, hi
         </div>
       </div>
 
-      {/* Zone 2: Rupee, Bomb & Key Inventory */}
+      {/* Zone 2: Coin, Bomb & Key Inventory */}
       <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
-        {/* Rupees Counter */}
+        {/* Coin Counter */}
         <div className="flex items-center gap-1.5 bg-zinc-900/80 px-2 py-1 border border-zinc-800 rounded">
-          <div className="w-3.5 h-4.5 bg-emerald-500 clip-hexagon shadow-[0_0_6px_rgba(16,185,129,0.5)] border border-emerald-300 rotate-12" />
+          <div className="w-4 h-4 rounded-full bg-amber-400 border border-amber-200 shadow-[0_0_6px_rgba(251,191,36,0.5)] flex items-center justify-center"><div className="w-1.5 h-1.5 bg-zinc-900" /></div>
           <span className="text-emerald-400 font-bold tabular-nums">
             {player.rupees.toString().padStart(3, '0')}
           </span>
@@ -130,7 +130,7 @@ export const RetroHUD: React.FC<RetroHUDProps> = ({ player, room, curRoomKey, hi
                 ? 'bg-cyan-400 border-cyan-300 animate-pulse'
                 : 'bg-zinc-800/60 border-zinc-800'
             }`}
-            title="大妖精神秘泉源 (密室)"
+            title="螢火神秘泉源 (密室)"
           />
           <div
             className={`border rounded-xs transition-colors ${
@@ -138,7 +138,7 @@ export const RetroHUD: React.FC<RetroHUDProps> = ({ player, room, curRoomKey, hi
                 ? 'bg-amber-400 border-amber-300 animate-pulse'
                 : 'bg-zinc-800 border-zinc-700'
             }`}
-            title="三角神力聖堂 (北)"
+            title="三曜聖堂 (北)"
           />
           <div
             className={`border rounded-xs transition-colors ${

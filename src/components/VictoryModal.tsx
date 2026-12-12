@@ -27,7 +27,7 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
   const getRankBadge = (rank?: string) => {
     switch (rank) {
       case 'S':
-        return { text: 'RANK S · 海拉魯大勇者', color: 'from-amber-400 via-yellow-300 to-amber-500 text-zinc-950 border-amber-300' };
+        return { text: 'RANK S · 翠嶺大勇者', color: 'from-amber-400 via-yellow-300 to-amber-500 text-zinc-950 border-amber-300' };
       case 'A':
         return { text: 'RANK A · 傳奇聖劍騎士', color: 'from-emerald-400 to-teal-500 text-zinc-950 border-emerald-300' };
       case 'B':
@@ -42,14 +42,18 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-in fade-in duration-300">
       <div className="w-full max-w-lg bg-zinc-900 border-4 border-amber-500 rounded-lg p-6 text-center text-zinc-100 font-pixel shadow-[0_0_50px_rgba(245,158,11,0.4)] relative overflow-hidden">
-        {/* Decorative Golden Triforce Animation */}
-        <div className="relative w-28 h-24 mx-auto mb-3 flex items-center justify-center">
-          <div className="w-0 h-0 border-l-[36px] border-l-transparent border-r-[36px] border-r-transparent border-b-[62px] border-b-amber-400 drop-shadow-[0_0_15px_rgba(250,204,21,0.9)] animate-pulse" />
-          <div className="absolute top-[26px] w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-t-[31px] border-t-zinc-900" />
+        {/* Sigil of Three Lights emblem (sun, moon, star) */}
+        <div className="relative w-28 h-24 mx-auto mb-3 flex items-center justify-center animate-pulse">
+          <svg viewBox="0 0 120 100" className="w-28 h-24 drop-shadow-[0_0_15px_rgba(250,204,21,0.9)]">
+            <circle cx="60" cy="32" r="22" fill="#fbbf24" />
+            <circle cx="36" cy="68" r="22" fill="#93c5fd" />
+            <circle cx="84" cy="68" r="22" fill="#f9a8d4" />
+            <circle cx="60" cy="56" r="10" fill="#fff7ed" />
+          </svg>
         </div>
 
         <h2 className="text-xl sm:text-2xl text-amber-400 font-bold tracking-wider mb-2 drop-shadow">
-          TRIFORCE GET!
+          THREE LIGHTS SIGIL GET!
         </h2>
 
         {/* Rank Badge */}
@@ -102,7 +106,7 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
 
           <div className="flex justify-between items-center text-zinc-300">
             <span className="flex items-center gap-1.5">
-              <span>💎</span> 收集盧比
+              <span>🪙</span> 收集日輪幣
             </span>
             <span className="text-emerald-400 font-bold tabular-nums">
               {rupees} 顆
