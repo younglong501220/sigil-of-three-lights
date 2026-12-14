@@ -1,6 +1,0 @@
-{
-  "name": "三曜聖印：地城迷宮 (Sigil of Three Lights)",
-  "description": "An original 16-bit 2D action-adventure dungeon puzzle game, crafted with HTML5 Canvas and Web Audio sound synthesizer.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
